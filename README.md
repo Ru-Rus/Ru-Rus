@@ -114,6 +114,22 @@ A curated selection of verified technical coursework and system design certifica
 
 ---
 
+### :chart_with_upwards_trend: Engineering Highlights & Standards
+
+<div align="center">
+  <img src="https://img.shields.io/badge/System%20Design-Microservices%20%26%20gRPC-0A66C2?style=for-the-badge&logo=diagramnext&logoColor=white" alt="System Design" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Database%20Precision-Integer%20Centavo%20Ledger-10B981?style=for-the-badge&logo=sqlite&logoColor=white" alt="Database Precision" />
+  <br><br>
+  <img src="https://img.shields.io/badge/Security-Keycloak%20OIDC%20%2B%20PKCE-D97706?style=for-the-badge&logo=keycloak&logoColor=white" alt="Security" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Validation-AST%20Heuristic%20Guards-6366F1?style=for-the-badge&logo=fastapi&logoColor=white" alt="Validation" />
+</div>
+
+<br>
+
+---
+
 ### :bar_chart: Engineering Activity & Codebase Metrics
 
 <p align="center">
