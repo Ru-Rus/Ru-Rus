@@ -130,6 +130,30 @@ A curated selection of verified technical coursework and system design certifica
 
 ---
 
+### :bar_chart: Engineering Activity & Codebase Metrics
+
+<p align="center">
+  <!-- Contribution Streaks & Totals -->
+  <a href="https://github.com/Ru-Rus">
+    <img src="https://streak-stats.demolab.com/?user=Ru-Rus&card_width=465&card_height=170&background=0D1117&border=30363D&stroke=21262D&ring=3B82F6&fire=10B981&currStreakNum=F8FAFC&sideNums=F8FAFC&currStreakLabel=60A5FA&sideLabels=94A3B8&dates=64748B&border_radius=10" width="49%" alt="GitHub Contribution Streak & Totals" />
+  </a>
+  &nbsp;
+  <!-- Codebase Language Distribution -->
+  <a href="https://github.com/Ru-Rus">
+    <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=Ru-Rus&layout=compact&langs_count=6&hide=html%2Ccss&card_width=451&bg_color=0D1117&border_color=30363D&title_color=60A5FA&text_color=E2E8F0&border_radius=10&custom_title=Most%20Used%20Languages" width="49%" alt="Most Used Languages" />
+  </a>
+</p>
+<p align="center">
+  <!-- 31-Day Contribution Velocity Graph -->
+  <a href="https://github.com/Ru-Rus">
+    <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Ru-Rus&bg_color=0D1117&border_color=30363D&color=94A3B8&title_color=60A5FA&line=3B82F6&point=10B981&area=true&area_color=1D4ED8&radius=10&height=300&custom_title=31-Day%20Contribution%20Velocity" width="99.5%" alt="31-Day Contribution Velocity Graph" />
+  </a>
+</p>
+
+<br>
+
+---
+
 ### :mailbox_with_mail: Let's Connect!
 
 <div align="center">
