@@ -114,17 +114,31 @@ A curated selection of verified technical coursework and system design certifica
 
 ---
 
-### :bar_chart: GitHub Streak & Activity
+### :bar_chart: Engineering Activity & Codebase Metrics
 
-<div align="center">
-  <a href="https://github.com/Ru-Rus">
-    <img src="https://github-readme-streak-stats.herokuapp.com/?user=Ru-Rus&theme=tokyonight&hide_border=true" alt="GitHub Streak Stats" />
-  </a>
-  <br><br>
-  <a href="https://github.com/Ru-Rus">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=Ru-Rus&theme=tokyo-night&hide_border=true&area=true" width="95%" alt="Activity Graph" />
-  </a>
-</div>
+<p align="center">
+  <!-- Contribution Streaks & Totals -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=Ru-Rus&card_width=465&card_height=170&background=0D1117&border=30363D&stroke=21262D&ring=3B82F6&fire=10B981&currStreakNum=F8FAFC&sideNums=F8FAFC&currStreakLabel=60A5FA&sideLabels=94A3B8&dates=64748B&border_radius=10" />
+    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=Ru-Rus&card_width=465&card_height=170&background=FFFFFF&border=D0D7DE&stroke=E2E8F0&ring=2563EB&fire=10B981&currStreakNum=0F172A&sideNums=0F172A&currStreakLabel=2563EB&sideLabels=475569&dates=64748B&border_radius=10" />
+    <img src="https://streak-stats.demolab.com/?user=Ru-Rus&card_width=465&card_height=170&background=0D1117&border=30363D&stroke=21262D&ring=3B82F6&fire=10B981&currStreakNum=F8FAFC&sideNums=F8FAFC&currStreakLabel=60A5FA&sideLabels=94A3B8&dates=64748B&border_radius=10" width="49%" alt="GitHub Contribution Streak & Totals" />
+  </picture>
+  &nbsp;
+  <!-- Codebase Language Distribution -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=Ru-Rus&layout=compact&langs_count=6&hide=html,css&card_width=451&bg_color=0D1117&border_color=30363D&title_color=60A5FA&text_color=E2E8F0&border_radius=10&custom_title=Language%20Distribution" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=Ru-Rus&layout=compact&langs_count=6&hide=html,css&card_width=451&bg_color=FFFFFF&border_color=D0D7DE&title_color=2563EB&text_color=0F172A&border_radius=10&custom_title=Language%20Distribution" />
+    <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=Ru-Rus&layout=compact&langs_count=6&hide=html,css&card_width=451&bg_color=0D1117&border_color=30363D&title_color=60A5FA&text_color=E2E8F0&border_radius=10&custom_title=Language%20Distribution" width="49%" alt="Top Languages Breakdown" />
+  </picture>
+</p>
+<p align="center">
+  <!-- 31-Day Contribution Velocity Graph -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Ru-Rus&bg_color=0D1117&border_color=30363D&color=94A3B8&title_color=60A5FA&line=3B82F6&point=10B981&area=true&area_color=1D4ED8&radius=10&height=300&custom_title=31-Day%20Contribution%20Velocity" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Ru-Rus&bg_color=FFFFFF&border_color=D0D7DE&color=475569&title_color=2563EB&line=2563EB&point=10B981&area=true&area_color=93C5FD&radius=10&height=300&custom_title=31-Day%20Contribution%20Velocity" />
+    <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Ru-Rus&bg_color=0D1117&border_color=30363D&color=94A3B8&title_color=60A5FA&line=3B82F6&point=10B981&area=true&area_color=1D4ED8&radius=10&height=300&custom_title=31-Day%20Contribution%20Velocity" width="99.5%" alt="31-Day Contribution Velocity Graph" />
+  </picture>
+</p>
 
 <br>
 
