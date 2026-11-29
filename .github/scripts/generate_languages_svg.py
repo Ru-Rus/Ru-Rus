@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a high-contrast, dark-themed Most Used Languages SVG card for GitHub Profile README."""
+"""Generate a high-contrast, dark-themed Most Used Languages SVG card from 100% raw GitHub Linguist bytes across all owned repositories (public + private)."""
 
 from __future__ import annotations
 
@@ -14,25 +14,28 @@ from pathlib import Path
 USERNAME = os.environ.get("GITHUB_USERNAME", "Ru-Rus")
 OUTPUT_PATH = Path(os.environ.get("OUTPUT_PATH", "assets/most-used-languages.svg"))
 TOP_N = 6
-EXCLUDED_LANGUAGES = {"html", "css", "batchfile", "powershell", "makefile"}
+# Only exclude pure markup/stylesheet languages; count 100% of raw code bytes across all owned non-fork repos
+EXCLUDED_LANGUAGES = {"html", "css"}
 
 # High-luminance, maximally distinct palette tailored for #0D1117 dark surfaces
 DISTINCT_LANGUAGE_COLORS: dict[str, str] = {
-    "TypeScript": "#38BDF8",   # Electric Sky Blue
     "Kotlin": "#F97316",       # Vivid Kotlin Orange
+    "TypeScript": "#38BDF8",   # Electric Sky Blue
     "Python": "#10B981",       # Vibrant Emerald Green
-    "JavaScript": "#FACC15",   # Bright Canary Yellow
     "C#": "#A855F7",           # Electric .NET Violet
+    "JavaScript": "#FACC15",   # Bright Canary Yellow
     "C++": "#F43F5E",          # Vibrant Coral Crimson
     "Dockerfile": "#22D3EE",   # Bright Neon Cyan
     "PLpgSQL": "#FB7185",      # Bright Rose Pink
     "TSQL": "#FB7185",         # Bright Rose Pink
     "SQL": "#FB7185",          # Bright Rose Pink
+    "PowerShell": "#60A5FA",   # Bright Steel Blue
     "Dart": "#06B6D4",         # Vivid Cyan-Teal
+    "Flutter": "#06B6D4",      # Vivid Cyan-Teal
     "Go": "#2DD4BF",           # Mint Turquoise
     "Rust": "#FB923C",         # Warm Amber
     "Java": "#EF4444",         # Vivid Red
-    "C": "#60A5FA",            # Periwinkle Blue
+    "C": "#818CF8",            # Soft Indigo
     "Shell": "#84CC16",        # Electric Lime
 }
 
@@ -45,13 +48,46 @@ FALLBACK_PALETTE = [
     "#F472B6",
 ]
 
-GRAPHQL_QUERY = """
-query($login: String!) {
-  user(login: $login) {
-    repositories(ownerAffiliations: OWNER, isFork: false, first: 100) {
+# Authenticated viewer query: returns ALL owned non-fork repositories (both PUBLIC and PRIVATE)
+VIEWER_REPOS_QUERY = """
+query($cursor: String) {
+  viewer {
+    login
+    repositories(ownerAffiliations: OWNER, isFork: false, first: 100, after: $cursor) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
       nodes {
+        name
         isPrivate
-        languages(first: 20, orderBy: {field: SIZE, direction: DESC}) {
+        languages(first: 50, orderBy: {field: SIZE, direction: DESC}) {
+          edges {
+            size
+            node {
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+# Public user fallback query: used when only default GITHUB_TOKEN is available (no PAT secret yet)
+USER_REPOS_QUERY = """
+query($login: String!, $cursor: String) {
+  user(login: $login) {
+    repositories(ownerAffiliations: OWNER, isFork: false, first: 100, after: $cursor) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        name
+        isPrivate
+        languages(first: 50, orderBy: {field: SIZE, direction: DESC}) {
           edges {
             size
             node {
@@ -66,44 +102,81 @@ query($login: String!) {
 """
 
 
-def fetch_repositories(username: str) -> list[dict]:
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token:
-        payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": username}}).encode("utf-8")
-        req = urllib.request.Request(
-            "https://api.github.com/graphql",
-            data=payload,
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Content-Type": "application/json",
-                "User-Agent": f"{username}-profile-svg-generator",
-            },
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        if "errors" in body:
-            raise RuntimeError(f"GraphQL error: {body['errors']}")
-        return body["data"]["user"]["repositories"]["nodes"]
-
-    # Fallback to authenticated `gh api` when running locally in dev environments
-    res = subprocess.run(
-        ["gh", "api", "graphql", "-F", f"login={username}", "-f", f"query={GRAPHQL_QUERY}"],
-        capture_output=True,
-        text=True,
-        check=True,
+def _graphql_post(token: str, query: str, variables: dict) -> dict:
+    payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": f"{USERNAME}-profile-languages-generator",
+        },
+        method="POST",
     )
-    body = json.loads(res.stdout)
-    return body["data"]["user"]["repositories"]["nodes"]
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        body = json.loads(resp.read().decode("utf-8"))
+    if "errors" in body:
+        raise RuntimeError(f"GraphQL error: {body['errors']}")
+    return body["data"]
 
 
-def compute_top_languages(repos: list[dict], top_n: int = TOP_N) -> list[dict]:
+def fetch_all_repositories(username: str) -> tuple[list[dict], bool]:
+    """Fetch all owned non-fork repositories with full cursor pagination.
+
+    Returns (repositories, includes_private).
+    """
+    pat_token = (os.environ.get("GH_STATS_TOKEN") or "").strip()
+    action_token = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
+
+    # 1. Prefer GH_STATS_TOKEN (Personal Access Token) so BOTH public and private repos are included
+    if pat_token:
+        repos: list[dict] = []
+        cursor: str | None = None
+        while True:
+            data = _graphql_post(pat_token, VIEWER_REPOS_QUERY, {"cursor": cursor})
+            viewer = data["viewer"]
+            conn = viewer["repositories"]
+            repos.extend(conn["nodes"])
+            if not conn["pageInfo"]["hasNextPage"]:
+                break
+            cursor = conn["pageInfo"]["endCursor"]
+        return repos, True
+
+    # 2. Fallback to GITHUB_TOKEN for all public repositories (paginated)
+    if action_token:
+        repos = []
+        cursor = None
+        while True:
+            data = _graphql_post(action_token, USER_REPOS_QUERY, {"login": username, "cursor": cursor})
+            conn = data["user"]["repositories"]
+            repos.extend(conn["nodes"])
+            if not conn["pageInfo"]["hasNextPage"]:
+                break
+            cursor = conn["pageInfo"]["endCursor"]
+        return repos, False
+
+    # 3. Local CLI fallback (`gh api`)
+    repos = []
+    cursor = None
+    while True:
+        cmd = ["gh", "api", "graphql", "-F", f"login={username}", "-f", f"query={USER_REPOS_QUERY}"]
+        if cursor:
+            cmd.extend(["-F", f"cursor={cursor}"])
+        res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        conn = json.loads(res.stdout)["data"]["user"]["repositories"]
+        repos.extend(conn["nodes"])
+        if not conn["pageInfo"]["hasNextPage"]:
+            break
+        cursor = conn["pageInfo"]["endCursor"]
+    return repos, False
+
+
+def compute_top_languages(repos: list[dict], top_n: int = TOP_N) -> tuple[list[dict], int]:
+    """Sum 100% raw GitHub Linguist code bytes across all owned repositories (public + private)."""
     byte_totals: dict[str, int] = {}
-    repo_counts: dict[str, int] = {}
 
     for repo in repos:
-        if repo.get("isPrivate"):
-            continue
         edges = repo.get("languages", {}).get("edges", [])
         for edge in edges:
             name = edge["node"]["name"]
@@ -113,21 +186,15 @@ def compute_top_languages(repos: list[dict], top_n: int = TOP_N) -> list[dict]:
             if size <= 0:
                 continue
             byte_totals[name] = byte_totals.get(name, 0) + size
-            repo_counts[name] = repo_counts.get(name, 0) + 1
 
-    # Balanced score (sqrt(bytes) * sqrt(repo_count)) prevents one large project from dwarfing multi-repo core stacks
-    scores = {
-        lang: math.sqrt(byte_totals[lang]) * math.sqrt(repo_counts[lang])
-        for lang in byte_totals
-    }
-    ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)[:top_n]
-    score_sum = sum(score for _, score in ranked) or 1.0
+    grand_total_bytes = sum(byte_totals.values()) or 1
+    ranked = sorted(byte_totals.items(), key=lambda item: item[1], reverse=True)[:top_n]
 
     used_colors: set[str] = set()
     fallback_idx = 0
     results: list[dict] = []
 
-    for lang, score in ranked:
+    for lang, raw_bytes in ranked:
         color = DISTINCT_LANGUAGE_COLORS.get(lang)
         if not color or color in used_colors:
             while FALLBACK_PALETTE[fallback_idx % len(FALLBACK_PALETTE)] in used_colors:
@@ -138,15 +205,16 @@ def compute_top_languages(repos: list[dict], top_n: int = TOP_N) -> list[dict]:
         results.append(
             {
                 "name": lang,
-                "percent": (score / score_sum) * 100.0,
+                "bytes": raw_bytes,
+                "percent": (raw_bytes / grand_total_bytes) * 100.0,
                 "color": color,
             }
         )
 
-    return results
+    return results, len(repos)
 
 
-def render_svg(languages: list[dict]) -> str:
+def render_svg(languages: list[dict], repo_count: int) -> str:
     card_width = 451
     card_height = 165
     pad_x = 25
@@ -154,9 +222,10 @@ def render_svg(languages: list[dict]) -> str:
     bar_y = 52
     bar_height = 10
 
-    # Ensure every segment has at least 6px visual width so small shares remain clearly visible
+    # Normalize segment widths across the displayed top languages while guaranteeing >= 6px visibility
+    top_pct_sum = sum(item["percent"] for item in languages) or 100.0
     min_seg_px = 6.0
-    raw_widths = [(item["percent"] / 100.0) * bar_width for item in languages]
+    raw_widths = [(item["percent"] / top_pct_sum) * bar_width for item in languages]
     deficit = sum(max(0.0, min_seg_px - w) for w in raw_widths)
     adjustable_total = sum(w for w in raw_widths if w > min_seg_px) or 1.0
     seg_widths = [
@@ -170,7 +239,6 @@ def render_svg(languages: list[dict]) -> str:
         segments_svg.append(
             f'      <rect x="{cursor_x:.2f}" y="0" width="{max(width, 1.0):.2f}" height="{bar_height}" fill="{item["color"]}" />'
         )
-        # Crisp 1.5px dark separator between adjacent segments for sharp color contrast
         if idx < len(languages) - 1:
             sep_x = cursor_x + width - 0.75
             segments_svg.append(
@@ -178,7 +246,6 @@ def render_svg(languages: list[dict]) -> str:
             )
         cursor_x += width
 
-    # Two-column legend (3 rows x 2 columns)
     col_x = [pad_x, 235]
     row_start_y = 84
     row_gap_y = 26
@@ -190,7 +257,7 @@ def render_svg(languages: list[dict]) -> str:
         row = idx % rows_per_col
         x = col_x[col]
         y = row_start_y + row * row_gap_y
-        delay_ms = 250 + idx * 90
+        delay_ms = 200 + idx * 80
         esc_name = html.escape(item["name"])
         pct_str = f'{item["percent"]:.2f}%'
 
@@ -205,14 +272,19 @@ def render_svg(languages: list[dict]) -> str:
 
     segments_block = "\n".join(segments_svg)
     legend_block = "\n".join(legend_items_svg)
+    repo_label = f"{repo_count} Repos"
 
     return f"""<svg width="{card_width}" height="{card_height}" viewBox="0 0 {card_width} {card_height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="titleId descId">
   <title id="titleId">Most Used Languages</title>
-  <desc id="descId">Top programming languages across {html.escape(USERNAME)}'s repositories with high-contrast color coding.</desc>
+  <desc id="descId">Exact GitHub Linguist code byte percentages across {repo_count} owned repositories for {html.escape(USERNAME)}.</desc>
   <style>
     .header {{
       font: 600 18px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
       fill: #60A5FA;
+    }}
+    .sub-badge {{
+      font: 500 11.5px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      fill: #64748B;
     }}
     .lang-name {{
       font: 600 12.5px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
@@ -239,6 +311,7 @@ def render_svg(languages: list[dict]) -> str:
   <rect x="0.5" y="0.5" rx="10" ry="10" width="{card_width - 1}" height="{card_height - 1}" fill="#0D1117" stroke="#30363D" stroke-width="1" />
 
   <text x="{pad_x}" y="34" class="header">Most Used Languages</text>
+  <text x="{card_width - pad_x}" y="33" text-anchor="end" class="sub-badge">{repo_label}</text>
 
   <defs>
     <clipPath id="bar-clip">
@@ -259,15 +332,16 @@ def render_svg(languages: list[dict]) -> str:
 
 
 def main() -> None:
-    repos = fetch_repositories(USERNAME)
-    languages = compute_top_languages(repos, TOP_N)
+    repos, includes_private = fetch_all_repositories(USERNAME)
+    languages, repo_count = compute_top_languages(repos, TOP_N)
     if not languages:
-        raise RuntimeError(f"No public language data found for {USERNAME}")
-    svg = render_svg(languages)
+        raise RuntimeError(f"No language data found for {USERNAME}")
+    svg = render_svg(languages, repo_count)
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(svg, encoding="utf-8")
-    summary = ", ".join(f"{item['name']} ({item['percent']:.2f}% {item['color']})" for item in languages)
-    print(f"Wrote {OUTPUT_PATH}: {summary}")
+    scope = "public + private" if includes_private else "public (set GH_STATS_TOKEN secret to include private)"
+    summary = ", ".join(f"{item['name']} ({item['percent']:.2f}% / {item['bytes']:,} B)" for item in languages)
+    print(f"Scanned {repo_count} {scope} repos -> {OUTPUT_PATH}: {summary}")
 
 
 if __name__ == "__main__":
