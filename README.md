@@ -140,7 +140,7 @@ A curated selection of verified technical coursework and system design certifica
   &nbsp;
   <!-- Codebase Language Distribution -->
   <a href="https://github.com/Ru-Rus">
-    <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=Ru-Rus&layout=compact&langs_count=6&hide=html%2Ccss&card_width=451&bg_color=0D1117&border_color=30363D&title_color=60A5FA&text_color=E2E8F0&border_radius=10&custom_title=Most%20Used%20Languages" width="49%" alt="Most Used Languages" />
+    <img src="./assets/most-used-languages.svg" width="49%" alt="Most Used Languages" />
   </a>
 </p>
 <p align="center">

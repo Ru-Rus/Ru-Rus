@@ -1,0 +1,40 @@
+name: Update Most Used Languages Card
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/scripts/generate_languages_svg.py"
+      - ".github/workflows/update-languages-card.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-svg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate high-contrast Most Used Languages SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python3 .github/scripts/generate_languages_svg.py
+
+      - name: Commit updated SVG if changed
+        run: |
+          if git diff --quiet assets/most-used-languages.svg; then
+            echo "No changes to Most Used Languages SVG."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/most-used-languages.svg
+          git commit -m "chore(assets): refresh Most Used Languages SVG"
+          git push
