@@ -1,0 +1,48 @@
+name: Update Most Used Languages Card
+
+on:
+  schedule:
+    # Sync every 15 minutes for near-real-time updates whenever any public or private repository changes
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/scripts/generate_languages_svg.py"
+      - ".github/workflows/update-languages-card.yml"
+
+concurrency:
+  group: update-most-used-languages-svg
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  update-svg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Most Used Languages SVG (all public + private repos)
+        env:
+          # Optional: add a read-only Personal Access Token named GH_STATS_TOKEN in Repo Settings -> Secrets -> Actions
+          # to include ALL private repositories alongside public ones. Automatically falls back to GITHUB_TOKEN (public repos).
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python3 .github/scripts/generate_languages_svg.py
+
+      - name: Commit updated SVG if changed
+        run: |
+          if git diff --quiet assets/most-used-languages.svg; then
+            echo "No changes to language bytes across repositories."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/most-used-languages.svg
+          git commit -m "chore(assets): sync Most Used Languages SVG"
+          git push
