@@ -1,0 +1,74 @@
+<svg width="1200" height="310" viewBox="0 0 1200 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>2026 Monthly Overview (Jan – Dec)</title>
+  <defs>
+    <linearGradient id="barMonthGrad" x1="0" y1="78.0" x2="0" y2="248.0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="barActiveGrad" x1="0" y1="78.0" x2="0" y2="248.0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.55" />
+    </linearGradient>
+  </defs>
+  <style>
+    .card-title { font: 600 20px 'Segoe UI', Ubuntu, -apple-system, sans-serif; fill: #60A5FA; }
+    .card-meta { font: 500 13.5px 'Segoe UI', Ubuntu, -apple-system, sans-serif; fill: #94A3B8; }
+    .axis-title { font: 600 13px 'Segoe UI', Ubuntu, -apple-system, sans-serif; fill: #64748B; }
+    .axis-label { font: 600 12.5px 'Segoe UI', Ubuntu, -apple-system, sans-serif; fill: #94A3B8; }
+    .axis-label-future { font: 500 12px 'Segoe UI', Ubuntu, -apple-system, sans-serif; fill: #334155; }
+    .today-tick { font: 700 12px 'Segoe UI', Ubuntu, -apple-system, sans-serif; fill: #38BDF8; }
+    .val-label { font: 700 12px 'Segoe UI', Ubuntu, -apple-system, sans-serif; fill: #F8FAFC; }
+  </style>
+  <rect x="0.5" y="0.5" rx="14" ry="14" width="1199" height="309" fill="#0D1117" stroke="#30363D" stroke-width="1.4" />
+  <text x="82.0" y="38" class="card-title">2026 Monthly Overview — Jan to Dec 2026</text>
+  <text x="1152.0" y="38" text-anchor="end" class="card-meta">284 Contributions (Jan – Dec 2026)  •  Top Month: Nov (165)</text>
+  <text transform="translate(28, 163.0) rotate(-90)" text-anchor="middle" class="axis-title">Contributions</text>
+  <line x1="82.0" y1="248.00" x2="1152.0" y2="248.00" stroke="#30363D" stroke-width="1" />
+  <text x="68.0" y="252.50" text-anchor="end" class="axis-label">0</text>
+  <line x1="82.0" y1="205.50" x2="1152.0" y2="205.50" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68.0" y="210.00" text-anchor="end" class="axis-label">45</text>
+  <line x1="82.0" y1="163.00" x2="1152.0" y2="163.00" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68.0" y="167.50" text-anchor="end" class="axis-label">90</text>
+  <line x1="82.0" y1="120.50" x2="1152.0" y2="120.50" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68.0" y="125.00" text-anchor="end" class="axis-label">135</text>
+  <line x1="82.0" y1="78.00" x2="1152.0" y2="78.00" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68.0" y="82.50" text-anchor="end" class="axis-label">180</text>
+  <rect x="103.58" y="244.22" width="46.00" height="3.78" rx="6" fill="url(#barMonthGrad)" />
+  <text x="126.58" y="235.22" text-anchor="middle" class="val-label">4</text>
+  <text x="126.58" y="271.0" text-anchor="middle" class="axis-label">Jan</text>
+  <rect x="192.75" y="220.61" width="46.00" height="27.39" rx="6" fill="url(#barMonthGrad)" />
+  <text x="215.75" y="211.61" text-anchor="middle" class="val-label">29</text>
+  <text x="215.75" y="271.0" text-anchor="middle" class="axis-label">Feb</text>
+  <rect x="281.92" y="234.78" width="46.00" height="13.22" rx="6" fill="url(#barMonthGrad)" />
+  <text x="304.92" y="225.78" text-anchor="middle" class="val-label">14</text>
+  <text x="304.92" y="271.0" text-anchor="middle" class="axis-label">Mar</text>
+  <rect x="371.08" y="245.00" width="46.00" height="3.00" rx="6" fill="url(#barMonthGrad)" />
+  <text x="394.08" y="236.00" text-anchor="middle" class="val-label">2</text>
+  <text x="394.08" y="271.0" text-anchor="middle" class="axis-label">Apr</text>
+  <rect x="460.25" y="242.33" width="46.00" height="5.67" rx="6" fill="url(#barMonthGrad)" />
+  <text x="483.25" y="233.33" text-anchor="middle" class="val-label">6</text>
+  <text x="483.25" y="271.0" text-anchor="middle" class="axis-label">May</text>
+  <rect x="549.42" y="238.56" width="46.00" height="9.44" rx="6" fill="url(#barMonthGrad)" />
+  <text x="572.42" y="229.56" text-anchor="middle" class="val-label">10</text>
+  <text x="572.42" y="271.0" text-anchor="middle" class="axis-label">Jun</text>
+  <rect x="638.58" y="246.00" width="46.00" height="2" rx="1" fill="#1E293B" />
+  <text x="661.58" y="239.00" text-anchor="middle" class="val-label">0</text>
+  <text x="661.58" y="271.0" text-anchor="middle" class="axis-label">Jul</text>
+  <rect x="727.75" y="236.67" width="46.00" height="11.33" rx="6" fill="url(#barMonthGrad)" />
+  <text x="750.75" y="227.67" text-anchor="middle" class="val-label">12</text>
+  <text x="750.75" y="271.0" text-anchor="middle" class="axis-label">Aug</text>
+  <rect x="816.92" y="246.00" width="46.00" height="2" rx="1" fill="#1E293B" />
+  <text x="839.92" y="239.00" text-anchor="middle" class="val-label">0</text>
+  <text x="839.92" y="271.0" text-anchor="middle" class="axis-label">Sep</text>
+  <rect x="906.08" y="214.94" width="46.00" height="33.06" rx="6" fill="url(#barMonthGrad)" />
+  <text x="929.08" y="205.94" text-anchor="middle" class="val-label">35</text>
+  <text x="929.08" y="271.0" text-anchor="middle" class="axis-label">Oct</text>
+  <rect x="995.25" y="92.17" width="46.00" height="155.83" rx="6" fill="url(#barMonthGrad)" />
+  <text x="1018.25" y="83.17" text-anchor="middle" class="val-label">165</text>
+  <text x="1018.25" y="271.0" text-anchor="middle" class="axis-label">Nov</text>
+  <rect x="1084.42" y="241.39" width="46.00" height="6.61" rx="6" fill="url(#barActiveGrad)" />
+  <text x="1107.42" y="232.39" text-anchor="middle" class="val-label">7</text>
+  <rect x="1083.42" y="257.0" width="48" height="20" rx="6" fill="#0F2942" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.7" />
+  <text x="1107.42" y="271.0" text-anchor="middle" class="today-tick">Dec</text>
+  <text x="617.0" y="294" text-anchor="middle" class="axis-title">2026 Calendar Months (Jan – Dec Active)</text>
+</svg>
