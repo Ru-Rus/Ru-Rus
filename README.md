@@ -143,20 +143,16 @@ A curated selection of verified technical coursework and system design certifica
     <img src="./assets/most-used-languages.svg" width="49%" alt="Most Used Languages" />
   </a>
 </p>
-<!-- VELOCITY_FILTER_START -->
-<a id="contribution-velocity"></a>
 <p align="center">
-  <a href="./activity/2026-11.md#contribution-velocity"><img src="./assets/nav/main-prev.svg" height="36" alt="Previous Month: November 2026" /></a><a href="./activity/all-months.md#contribution-velocity"><img src="./assets/nav/main-mid.svg" height="36" alt="Filter All Months (Jan - Dec 2026)" /></a><a href="#contribution-velocity"><img src="./assets/nav/main-next.svg" height="36" alt="Latest Month (December 2026)" /></a>
-</p>
-<p align="center">
-  <a href="./activity/all-months.md#contribution-velocity"><img src="./assets/nav/chip-all.svg" height="28" alt="All Months" /></a> <a href="./activity/2026-01.md#contribution-velocity"><img src="./assets/nav/chip-2026-01.svg" height="28" alt="Jan 2026" /></a> <a href="./activity/2026-02.md#contribution-velocity"><img src="./assets/nav/chip-2026-02.svg" height="28" alt="Feb 2026" /></a> <a href="./activity/2026-03.md#contribution-velocity"><img src="./assets/nav/chip-2026-03.svg" height="28" alt="Mar 2026" /></a> <a href="./activity/2026-04.md#contribution-velocity"><img src="./assets/nav/chip-2026-04.svg" height="28" alt="Apr 2026" /></a> <a href="./activity/2026-05.md#contribution-velocity"><img src="./assets/nav/chip-2026-05.svg" height="28" alt="May 2026" /></a> <a href="./activity/2026-06.md#contribution-velocity"><img src="./assets/nav/chip-2026-06.svg" height="28" alt="Jun 2026" /></a> <a href="./activity/2026-07.md#contribution-velocity"><img src="./assets/nav/chip-2026-07.svg" height="28" alt="Jul 2026" /></a> <a href="./activity/2026-08.md#contribution-velocity"><img src="./assets/nav/chip-2026-08.svg" height="28" alt="Aug 2026" /></a> <a href="./activity/2026-09.md#contribution-velocity"><img src="./assets/nav/chip-2026-09.svg" height="28" alt="Sep 2026" /></a> <a href="./activity/2026-10.md#contribution-velocity"><img src="./assets/nav/chip-2026-10.svg" height="28" alt="Oct 2026" /></a> <a href="./activity/2026-11.md#contribution-velocity"><img src="./assets/nav/chip-2026-11.svg" height="28" alt="Nov 2026" /></a> <a href="#contribution-velocity"><img src="./assets/nav/chip-2026-12-active.svg" height="28" alt="Dec 2026" /></a>
-</p>
-<p align="center">
-  <a href="./activity/all-months.md#contribution-velocity">
-    <img src="./assets/contribution-velocity.svg" width="99.5%" alt="December 2026 Contribution Velocity Graph" />
+  <!--
+    Contribution Velocity Graph
+    To change the displayed date range (e.g. next month), edit START_DATE and END_DATE
+    at the top of: .github/scripts/generate_activity_graph_svg.py
+  -->
+  <a href="https://github.com/Ru-Rus">
+    <img src="./assets/contribution-velocity.svg" width="99.5%" alt="Contribution Velocity Graph" />
   </a>
 </p>
-<!-- VELOCITY_FILTER_END -->
 
 <br>
 
