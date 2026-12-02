@@ -1,0 +1,161 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="titleId descId">
+  <title id="titleId">February 2026 — Contribution Velocity</title>
+  <desc id="descId">Daily GitHub contributions for Ru-Rus across February 2026 (Feb 1 to Feb 28).</desc>
+  <defs>
+    <linearGradient id="areaGrad" x1="0" y1="78.0" x2="0" y2="250.0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.02" />
+    </linearGradient>
+  </defs>
+  <style>
+    .card-title {
+      font: 600 20px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      fill: #60A5FA;
+    }
+    .card-meta {
+      font: 500 13.5px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      fill: #94A3B8;
+    }
+    .axis-title {
+      font: 600 13px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      fill: #64748B;
+      letter-spacing: 0.4px;
+    }
+    .axis-label, .axis-label-past {
+      font: 500 12.5px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      fill: #94A3B8;
+    }
+    .axis-label-future {
+      font: 500 12px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      fill: #475569;
+    }
+    .today-tick {
+      font: 700 12px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      fill: #38BDF8;
+    }
+    .val-label {
+      font: 700 12px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      fill: #F8FAFC;
+    }
+    .fade-in {
+      opacity: 0;
+      animation: appear 0.55s ease-out forwards;
+    }
+    @keyframes appear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" rx="14" ry="14" width="1199" height="319" fill="#0D1117" stroke="#30363D" stroke-width="1.4" />
+
+  <text x="82.0" y="38" class="card-title">February 2026 — Contribution Velocity</text>
+  <text x="1152.0" y="38" text-anchor="end" class="card-meta">29 Contributions in Feb  •  Peak: 6/day  •  9 Active Days</text>
+
+  <text transform="translate(28, 164.0) rotate(-90)" text-anchor="middle" class="axis-title">Contributions</text>
+
+  <line x1="82.0" y1="250.00" x2="1152.0" y2="250.00" stroke="#30363D" stroke-width="1" />
+  <text x="68.0" y="254.50" text-anchor="end" class="axis-label">0</text>
+  <line x1="82.0" y1="207.00" x2="1152.0" y2="207.00" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68.0" y="211.50" text-anchor="end" class="axis-label">2</text>
+  <line x1="82.0" y1="164.00" x2="1152.0" y2="164.00" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68.0" y="168.50" text-anchor="end" class="axis-label">4</text>
+  <line x1="82.0" y1="121.00" x2="1152.0" y2="121.00" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68.0" y="125.50" text-anchor="end" class="axis-label">6</text>
+  <line x1="82.0" y1="78.00" x2="1152.0" y2="78.00" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68.0" y="82.50" text-anchor="end" class="axis-label">8</text>
+  <line x1="82.00" y1="78.0" x2="82.00" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="82.00" y="273.0" text-anchor="middle" class="axis-label-past">Feb 1</text>
+  <line x1="121.63" y1="78.0" x2="121.63" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="121.63" y="273.0" text-anchor="middle" class="axis-label-past">2</text>
+  <line x1="161.26" y1="78.0" x2="161.26" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="161.26" y="273.0" text-anchor="middle" class="axis-label-past">3</text>
+  <line x1="200.89" y1="78.0" x2="200.89" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="200.89" y="273.0" text-anchor="middle" class="axis-label-past">4</text>
+  <line x1="240.52" y1="78.0" x2="240.52" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="240.52" y="273.0" text-anchor="middle" class="axis-label-past">5</text>
+  <line x1="280.15" y1="78.0" x2="280.15" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="280.15" y="273.0" text-anchor="middle" class="axis-label-past">6</text>
+  <line x1="319.78" y1="78.0" x2="319.78" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="319.78" y="273.0" text-anchor="middle" class="axis-label-past">7</text>
+  <line x1="359.41" y1="78.0" x2="359.41" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="359.41" y="273.0" text-anchor="middle" class="axis-label-past">8</text>
+  <line x1="399.04" y1="78.0" x2="399.04" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="399.04" y="273.0" text-anchor="middle" class="axis-label-past">9</text>
+  <line x1="438.67" y1="78.0" x2="438.67" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="438.67" y="273.0" text-anchor="middle" class="axis-label-past">10</text>
+  <line x1="478.30" y1="78.0" x2="478.30" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="478.30" y="273.0" text-anchor="middle" class="axis-label-past">11</text>
+  <line x1="517.93" y1="78.0" x2="517.93" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="517.93" y="273.0" text-anchor="middle" class="axis-label-past">12</text>
+  <line x1="557.56" y1="78.0" x2="557.56" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="557.56" y="273.0" text-anchor="middle" class="axis-label-past">13</text>
+  <line x1="597.19" y1="78.0" x2="597.19" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="597.19" y="273.0" text-anchor="middle" class="axis-label-past">14</text>
+  <line x1="636.81" y1="78.0" x2="636.81" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="636.81" y="273.0" text-anchor="middle" class="axis-label-past">15</text>
+  <line x1="676.44" y1="78.0" x2="676.44" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="676.44" y="273.0" text-anchor="middle" class="axis-label-past">16</text>
+  <line x1="716.07" y1="78.0" x2="716.07" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="716.07" y="273.0" text-anchor="middle" class="axis-label-past">17</text>
+  <line x1="755.70" y1="78.0" x2="755.70" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="755.70" y="273.0" text-anchor="middle" class="axis-label-past">18</text>
+  <line x1="795.33" y1="78.0" x2="795.33" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="795.33" y="273.0" text-anchor="middle" class="axis-label-past">19</text>
+  <line x1="834.96" y1="78.0" x2="834.96" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="834.96" y="273.0" text-anchor="middle" class="axis-label-past">20</text>
+  <line x1="874.59" y1="78.0" x2="874.59" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="874.59" y="273.0" text-anchor="middle" class="axis-label-past">21</text>
+  <line x1="914.22" y1="78.0" x2="914.22" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="914.22" y="273.0" text-anchor="middle" class="axis-label-past">22</text>
+  <line x1="953.85" y1="78.0" x2="953.85" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="953.85" y="273.0" text-anchor="middle" class="axis-label-past">23</text>
+  <line x1="993.48" y1="78.0" x2="993.48" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="993.48" y="273.0" text-anchor="middle" class="axis-label-past">24</text>
+  <line x1="1033.11" y1="78.0" x2="1033.11" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="1033.11" y="273.0" text-anchor="middle" class="axis-label-past">25</text>
+  <line x1="1072.74" y1="78.0" x2="1072.74" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="1072.74" y="273.0" text-anchor="middle" class="axis-label-past">26</text>
+  <line x1="1112.37" y1="78.0" x2="1112.37" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="1112.37" y="273.0" text-anchor="middle" class="axis-label-past">27</text>
+  <line x1="1152.00" y1="78.0" x2="1152.00" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="1152.00" y="273.0" text-anchor="middle" class="axis-label-past">Feb 28</text>
+
+  <path d="M 82.00 250.00 C 95.21 207.00, 108.42 121.00, 121.63 121.00 C 134.84 121.00, 148.05 195.53, 161.26 207.00 C 174.47 218.47, 187.68 221.33, 200.89 228.50 C 214.10 235.67, 227.31 250.00, 240.52 250.00 C 253.73 250.00, 266.94 250.00, 280.15 250.00 C 293.36 250.00, 306.57 250.00, 319.78 250.00 C 332.99 250.00, 346.20 250.00, 359.41 250.00 C 372.62 250.00, 385.83 164.00, 399.04 164.00 C 412.25 164.00, 425.46 250.00, 438.67 250.00 C 451.88 250.00, 465.09 121.00, 478.30 121.00 C 491.51 121.00, 504.72 216.56, 517.93 228.50 C 531.14 240.44, 544.35 250.00, 557.56 250.00 C 570.77 250.00, 583.98 250.00, 597.19 250.00 C 610.40 250.00, 623.60 250.00, 636.81 250.00 C 650.02 250.00, 663.23 250.00, 676.44 250.00 C 689.65 250.00, 702.86 250.00, 716.07 250.00 C 729.28 250.00, 742.49 250.00, 755.70 250.00 C 768.91 250.00, 782.12 250.00, 795.33 250.00 C 808.54 250.00, 821.75 250.00, 834.96 250.00 C 848.17 250.00, 861.38 250.00, 874.59 250.00 C 887.80 250.00, 901.01 250.00, 914.22 250.00 C 927.43 250.00, 940.64 164.00, 953.85 164.00 C 967.06 164.00, 980.27 250.00, 993.48 250.00 C 1006.69 250.00, 1019.90 185.50, 1033.11 185.50 C 1046.32 185.50, 1059.53 197.44, 1072.74 207.00 C 1085.95 216.56, 1099.16 250.00, 1112.37 250.00 C 1125.58 250.00, 1138.79 250.00, 1152.00 250.00 L 1152.00 250.00 L 82.00 250.00 Z" fill="url(#areaGrad)" class="fade-in" />
+  <path d="M 82.00 250.00 C 95.21 207.00, 108.42 121.00, 121.63 121.00 C 134.84 121.00, 148.05 195.53, 161.26 207.00 C 174.47 218.47, 187.68 221.33, 200.89 228.50 C 214.10 235.67, 227.31 250.00, 240.52 250.00 C 253.73 250.00, 266.94 250.00, 280.15 250.00 C 293.36 250.00, 306.57 250.00, 319.78 250.00 C 332.99 250.00, 346.20 250.00, 359.41 250.00 C 372.62 250.00, 385.83 164.00, 399.04 164.00 C 412.25 164.00, 425.46 250.00, 438.67 250.00 C 451.88 250.00, 465.09 121.00, 478.30 121.00 C 491.51 121.00, 504.72 216.56, 517.93 228.50 C 531.14 240.44, 544.35 250.00, 557.56 250.00 C 570.77 250.00, 583.98 250.00, 597.19 250.00 C 610.40 250.00, 623.60 250.00, 636.81 250.00 C 650.02 250.00, 663.23 250.00, 676.44 250.00 C 689.65 250.00, 702.86 250.00, 716.07 250.00 C 729.28 250.00, 742.49 250.00, 755.70 250.00 C 768.91 250.00, 782.12 250.00, 795.33 250.00 C 808.54 250.00, 821.75 250.00, 834.96 250.00 C 848.17 250.00, 861.38 250.00, 874.59 250.00 C 887.80 250.00, 901.01 250.00, 914.22 250.00 C 927.43 250.00, 940.64 164.00, 953.85 164.00 C 967.06 164.00, 980.27 250.00, 993.48 250.00 C 1006.69 250.00, 1019.90 185.50, 1033.11 185.50 C 1046.32 185.50, 1059.53 197.44, 1072.74 207.00 C 1085.95 216.56, 1099.16 250.00, 1112.37 250.00 C 1125.58 250.00, 1138.79 250.00, 1152.00 250.00" fill="none" stroke="#3B82F6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="fade-in" />
+  <circle cx="82.00" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="121.63" cy="121.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <text x="121.63" y="109.50" text-anchor="middle" class="val-label">6</text>
+  <circle cx="161.26" cy="207.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="200.89" cy="228.50" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="240.52" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="280.15" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="319.78" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="359.41" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="399.04" cy="164.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <text x="399.04" y="152.50" text-anchor="middle" class="val-label">4</text>
+  <circle cx="438.67" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="478.30" cy="121.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <text x="478.30" y="109.50" text-anchor="middle" class="val-label">6</text>
+  <circle cx="517.93" cy="228.50" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="557.56" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="597.19" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="636.81" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="676.44" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="716.07" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="755.70" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="795.33" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="834.96" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="874.59" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="914.22" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="953.85" cy="164.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <text x="953.85" y="152.50" text-anchor="middle" class="val-label">4</text>
+  <circle cx="993.48" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="1033.11" cy="185.50" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <text x="1033.11" y="174.00" text-anchor="middle" class="val-label">3</text>
+  <circle cx="1072.74" cy="207.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="1112.37" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+  <circle cx="1152.00" cy="250.00" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
+
+  <text x="617.0" y="302" text-anchor="middle" class="axis-title">February 2026 Timeline (Feb 1 – Feb 28)</text>
+</svg>

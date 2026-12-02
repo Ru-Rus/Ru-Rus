@@ -143,29 +143,20 @@ A curated selection of verified technical coursework and system design certifica
     <img src="./assets/most-used-languages.svg" width="49%" alt="Most Used Languages" />
   </a>
 </p>
+<!-- VELOCITY_FILTER_START -->
+<a id="contribution-velocity"></a>
 <p align="center">
-  <!-- Current-Month Contribution Velocity Graph -->
-  <a href="https://github.com/Ru-Rus">
-    <img src="./assets/contribution-velocity.svg" width="99.5%" alt="Current-Month Contribution Velocity Graph" />
+  <a href="./activity/2026-11.md#contribution-velocity"><img src="./assets/nav/main-prev.svg" height="36" alt="Previous Month: November 2026" /></a><a href="./activity/all-months.md#contribution-velocity"><img src="./assets/nav/main-mid.svg" height="36" alt="Filter All Months (Jan - Dec 2026)" /></a><a href="#contribution-velocity"><img src="./assets/nav/main-next.svg" height="36" alt="Latest Month (December 2026)" /></a>
+</p>
+<p align="center">
+  <a href="./activity/all-months.md#contribution-velocity"><img src="./assets/nav/chip-all.svg" height="28" alt="All Months" /></a> <a href="./activity/2026-01.md#contribution-velocity"><img src="./assets/nav/chip-2026-01.svg" height="28" alt="Jan 2026" /></a> <a href="./activity/2026-02.md#contribution-velocity"><img src="./assets/nav/chip-2026-02.svg" height="28" alt="Feb 2026" /></a> <a href="./activity/2026-03.md#contribution-velocity"><img src="./assets/nav/chip-2026-03.svg" height="28" alt="Mar 2026" /></a> <a href="./activity/2026-04.md#contribution-velocity"><img src="./assets/nav/chip-2026-04.svg" height="28" alt="Apr 2026" /></a> <a href="./activity/2026-05.md#contribution-velocity"><img src="./assets/nav/chip-2026-05.svg" height="28" alt="May 2026" /></a> <a href="./activity/2026-06.md#contribution-velocity"><img src="./assets/nav/chip-2026-06.svg" height="28" alt="Jun 2026" /></a> <a href="./activity/2026-07.md#contribution-velocity"><img src="./assets/nav/chip-2026-07.svg" height="28" alt="Jul 2026" /></a> <a href="./activity/2026-08.md#contribution-velocity"><img src="./assets/nav/chip-2026-08.svg" height="28" alt="Aug 2026" /></a> <a href="./activity/2026-09.md#contribution-velocity"><img src="./assets/nav/chip-2026-09.svg" height="28" alt="Sep 2026" /></a> <a href="./activity/2026-10.md#contribution-velocity"><img src="./assets/nav/chip-2026-10.svg" height="28" alt="Oct 2026" /></a> <a href="./activity/2026-11.md#contribution-velocity"><img src="./assets/nav/chip-2026-11.svg" height="28" alt="Nov 2026" /></a> <a href="#contribution-velocity"><img src="./assets/nav/chip-2026-12-active.svg" height="28" alt="Dec 2026" /></a>
+</p>
+<p align="center">
+  <a href="./activity/all-months.md#contribution-velocity">
+    <img src="./assets/contribution-velocity.svg" width="99.5%" alt="December 2026 Contribution Velocity Graph" />
   </a>
 </p>
-
-<!-- MONTHLY_ARCHIVE_START -->
-<details>
-  <summary><b>📅 View Previous Monthly Velocity Graphs</b> — <sub>November 2026 (165) • October 2026 (35)</sub></summary>
-  <br>
-  <p align="center">
-    <a href="https://github.com/Ru-Rus">
-      <img src="./assets/history/2026-11.svg" width="99.5%" alt="November 2026 Contribution Velocity" />
-    </a>
-  </p>
-  <p align="center">
-    <a href="https://github.com/Ru-Rus">
-      <img src="./assets/history/2026-10.svg" width="99.5%" alt="October 2026 Contribution Velocity" />
-    </a>
-  </p>
-</details>
-<!-- MONTHLY_ARCHIVE_END -->
+<!-- VELOCITY_FILTER_END -->
 
 <br>
 
