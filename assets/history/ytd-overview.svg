@@ -21,7 +21,7 @@
   </style>
   <rect x="0.5" y="0.5" rx="14" ry="14" width="1199" height="309" fill="#0D1117" stroke="#30363D" stroke-width="1.4" />
   <text x="82.0" y="38" class="card-title">2026 Monthly Overview — Jan to Dec 2026</text>
-  <text x="1152.0" y="38" text-anchor="end" class="card-meta">284 Contributions (Jan – Dec 2026)  •  Top Month: Nov (165)</text>
+  <text x="1152.0" y="38" text-anchor="end" class="card-meta">288 Contributions (Jan – Dec 2026)  •  Top Month: Nov (165)</text>
   <text transform="translate(28, 163.0) rotate(-90)" text-anchor="middle" class="axis-title">Contributions</text>
   <line x1="82.0" y1="248.00" x2="1152.0" y2="248.00" stroke="#30363D" stroke-width="1" />
   <text x="68.0" y="252.50" text-anchor="end" class="axis-label">0</text>
@@ -66,8 +66,8 @@
   <rect x="995.25" y="92.17" width="46.00" height="155.83" rx="6" fill="url(#barMonthGrad)" />
   <text x="1018.25" y="83.17" text-anchor="middle" class="val-label">165</text>
   <text x="1018.25" y="271.0" text-anchor="middle" class="axis-label">Nov</text>
-  <rect x="1084.42" y="241.39" width="46.00" height="6.61" rx="6" fill="url(#barActiveGrad)" />
-  <text x="1107.42" y="232.39" text-anchor="middle" class="val-label">7</text>
+  <rect x="1084.42" y="237.61" width="46.00" height="10.39" rx="6" fill="url(#barActiveGrad)" />
+  <text x="1107.42" y="228.61" text-anchor="middle" class="val-label">11</text>
   <rect x="1083.42" y="257.0" width="48" height="20" rx="6" fill="#0F2942" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.7" />
   <text x="1107.42" y="271.0" text-anchor="middle" class="today-tick">Dec</text>
   <text x="617.0" y="294" text-anchor="middle" class="axis-title">2026 Calendar Months (Jan – Dec Active)</text>
