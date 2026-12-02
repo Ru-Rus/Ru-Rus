@@ -150,6 +150,23 @@ A curated selection of verified technical coursework and system design certifica
   </a>
 </p>
 
+<!-- MONTHLY_ARCHIVE_START -->
+<details>
+  <summary><b>📅 View Previous Monthly Velocity Graphs</b> — <sub>November 2026 (165) • October 2026 (35)</sub></summary>
+  <br>
+  <p align="center">
+    <a href="https://github.com/Ru-Rus">
+      <img src="./assets/history/2026-11.svg" width="99.5%" alt="November 2026 Contribution Velocity" />
+    </a>
+  </p>
+  <p align="center">
+    <a href="https://github.com/Ru-Rus">
+      <img src="./assets/history/2026-10.svg" width="99.5%" alt="October 2026 Contribution Velocity" />
+    </a>
+  </p>
+</details>
+<!-- MONTHLY_ARCHIVE_END -->
+
 <br>
 
 ---

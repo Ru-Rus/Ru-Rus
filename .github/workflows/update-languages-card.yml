@@ -2,7 +2,7 @@ name: Sync Profile Metrics & Current-Month Velocity
 
 on:
   schedule:
-    # Sync every 15 minutes so language totals and current-month contribution velocity stay fresh automatically
+    # Sync every 15 minutes so language totals, current-month velocity, and monthly archives stay fresh automatically
     - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
@@ -27,7 +27,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Most Used Languages & Current-Month Contribution Velocity SVGs
+      - name: Generate Languages, Current-Month Velocity & Monthly Archive SVGs
         env:
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -37,14 +37,14 @@ jobs:
           python3 .github/scripts/generate_languages_svg.py
           python3 .github/scripts/generate_activity_graph_svg.py
 
-      - name: Commit updated SVGs if changed
+      - name: Commit updated SVGs & archive index if changed
         run: |
-          if git diff --quiet assets/most-used-languages.svg assets/contribution-velocity.svg; then
-            echo "Profile metric SVGs are already up to date."
+          git add assets/ README.md
+          if git diff --cached --quiet; then
+            echo "Profile metric SVGs and monthly archive are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/most-used-languages.svg assets/contribution-velocity.svg
-          git commit -m "chore(assets): sync profile metrics and current-month velocity SVGs"
+          git commit -m "chore(assets): sync profile metrics and monthly velocity graphs"
           git push

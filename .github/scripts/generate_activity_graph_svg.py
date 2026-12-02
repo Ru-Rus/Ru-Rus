@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate a dynamic Current-Month Contribution Velocity SVG graph for GitHub Profile README.
+"""Generate Current-Month Contribution Velocity SVG + Auto-Managed Per-Month History Archive.
 
-Automatically adapts to the current calendar month/year (e.g., December 2026: Dec 1 - Dec 31),
-plots daily contributions from Day 1 through Today, and leaves upcoming days of the month clean
-instead of flat-lining at zero.
+- Renders `assets/contribution-velocity.svg` for the active calendar month (month-to-date, no future 0 drop).
+- Renders `assets/history/YYYY-MM.svg` for completed previous months (e.g., November 2026, October 2026).
+- Automatically updates the collapsible `<details>` archive drawer in `README.md` whenever months roll over.
 """
 
 from __future__ import annotations
@@ -14,6 +14,7 @@ import html
 import json
 import math
 import os
+import re
 import subprocess
 import urllib.request
 from pathlib import Path
@@ -22,6 +23,14 @@ from zoneinfo import ZoneInfo
 USERNAME = os.environ.get("GITHUB_USERNAME", "Ru-Rus")
 TIMEZONE_NAME = os.environ.get("PROFILE_TIMEZONE", "Asia/Manila")
 OUTPUT_PATH = Path(os.environ.get("OUTPUT_PATH", "assets/contribution-velocity.svg"))
+HISTORY_DIR = Path(os.environ.get("HISTORY_DIR", "assets/history"))
+README_PATH = Path(os.environ.get("README_PATH", "README.md"))
+
+MAX_ARCHIVE_MONTHS = 6
+EARLIEST_ARCHIVE_YM = (2026, 10)  # Start archive from October 2026 onward
+
+ARCHIVE_START_MARKER = "<!-- MONTHLY_ARCHIVE_START -->"
+ARCHIVE_END_MARKER = "<!-- MONTHLY_ARCHIVE_END -->"
 
 VIEWER_CONTRIB_QUERY = """
 query($from: DateTime!, $to: DateTime!) {
@@ -77,9 +86,8 @@ def _graphql_post(token: str, query: str, variables: dict) -> dict:
     return body["data"]
 
 
-def fetch_month_contributions(username: str, first_day: dt.date, last_day: dt.date) -> dict[str, int]:
-    """Fetch daily contribution counts covering [first_day, last_day]."""
-    # Query 1 day wider on both sides in UTC so timezone offsets never clip boundary dates
+def fetch_contributions_range(username: str, first_day: dt.date, last_day: dt.date) -> dict[str, int]:
+    """Fetch daily contribution counts covering [first_day, last_day] (max 1 year per GitHub GraphQL rules)."""
     from_iso = f"{(first_day - dt.timedelta(days=1)).isoformat()}T00:00:00Z"
     to_iso = f"{(last_day + dt.timedelta(days=1)).isoformat()}T23:59:59Z"
 
@@ -176,16 +184,24 @@ def compute_y_scale(max_val: int) -> tuple[int, int]:
     if max_val <= 16:
         return 16, 4
     if max_val <= 20:
-        return 20, 5
+        return 24, 6
     step = max(5, math.ceil(max_val / 4 / 5) * 5)
     return step * 4, step
 
 
-def render_svg(today: dt.date, daily_counts: dict[str, int]) -> str:
-    year, month = today.year, today.month
+def render_month_svg(
+    year: int,
+    month: int,
+    daily_counts: dict[str, int],
+    *,
+    is_current_month: bool,
+    elapsed_days: int,
+) -> tuple[str, int]:
+    """Render a monthly contribution velocity SVG and return (svg_markup, month_total)."""
     days_in_month = calendar.monthrange(year, month)[1]
-    month_full = today.strftime("%B %Y")         # e.g., "December 2026"
-    month_abbr = today.strftime("%b")             # e.g., "Dec"
+    ref_date = dt.date(year, month, 1)
+    month_full = ref_date.strftime("%B %Y")
+    month_abbr = ref_date.strftime("%b")
 
     width = 1200
     height = 320
@@ -196,12 +212,13 @@ def render_svg(today: dt.date, daily_counts: dict[str, int]) -> str:
     plot_w = plot_right - plot_left
     plot_h = plot_bottom - plot_top
 
-    elapsed_days = today.day
+    plotted_days = min(elapsed_days, days_in_month) if is_current_month else days_in_month
     month_dates = [dt.date(year, month, d) for d in range(1, days_in_month + 1)]
-    elapsed_values = [daily_counts.get(month_dates[d - 1].isoformat(), 0) for d in range(1, elapsed_days + 1)]
+    plotted_values = [daily_counts.get(month_dates[d - 1].isoformat(), 0) for d in range(1, plotted_days + 1)]
 
-    month_total = sum(elapsed_values)
-    peak_val = max(elapsed_values) if elapsed_values else 0
+    month_total = sum(plotted_values)
+    active_day_count = sum(1 for v in plotted_values if v > 0)
+    peak_val = max(plotted_values) if plotted_values else 0
     y_max, y_step = compute_y_scale(peak_val)
 
     def x_for_day(day_num: int) -> float:
@@ -213,7 +230,6 @@ def render_svg(today: dt.date, daily_counts: dict[str, int]) -> str:
         clamped = max(0.0, min(float(y_max), val))
         return plot_bottom - (clamped / y_max) * plot_h
 
-    # Horizontal Y gridlines & labels
     y_grid_svg = []
     for tick in range(0, y_max + 1, y_step):
         yy = y_for_val(tick)
@@ -226,15 +242,13 @@ def render_svg(today: dt.date, daily_counts: dict[str, int]) -> str:
             f'  <text x="{plot_left - 14:.1f}" y="{yy + 4.5:.2f}" text-anchor="end" class="axis-label">{tick}</text>'
         )
 
-    # Vertical X gridlines & day labels across full current month (1 .. days_in_month)
     x_grid_svg = []
     for d in range(1, days_in_month + 1):
         xx = x_for_day(d)
-        is_today = d == elapsed_days
-        is_past = d < elapsed_days
+        is_today = is_current_month and (d == plotted_days)
+        is_past = (not is_current_month) or (d < plotted_days)
 
         if is_today:
-            # Highlight Today's vertical marker across the chart
             x_grid_svg.append(
                 f'  <line x1="{xx:.2f}" y1="{plot_top - 6:.1f}" x2="{xx:.2f}" y2="{plot_bottom:.1f}" stroke="#38BDF8" stroke-width="1.25" stroke-dasharray="4 4" stroke-opacity="0.55" />'
             )
@@ -245,13 +259,13 @@ def render_svg(today: dt.date, daily_counts: dict[str, int]) -> str:
                 f'  <text x="{xx:.2f}" y="{plot_bottom + 23:.1f}" text-anchor="middle" class="today-tick">{month_abbr} {d}</text>'
             )
         else:
-            line_opacity = "0.55" if is_past else "0.28"
+            line_opacity = "0.5" if is_past else "0.28"
             x_grid_svg.append(
                 f'  <line x1="{xx:.2f}" y1="{plot_top:.1f}" x2="{xx:.2f}" y2="{plot_bottom:.1f}" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="{line_opacity}" />'
             )
-            if d == 1 and elapsed_days != 2:
+            if d == 1 and not (is_current_month and plotted_days == 2):
                 lbl = f"{month_abbr} 1"
-            elif d == days_in_month and elapsed_days != days_in_month - 1:
+            elif d == days_in_month and not (is_current_month and plotted_days == days_in_month - 1):
                 lbl = f"{month_abbr} {d}"
             else:
                 lbl = str(d)
@@ -260,15 +274,13 @@ def render_svg(today: dt.date, daily_counts: dict[str, int]) -> str:
                 f'  <text x="{xx:.2f}" y="{plot_bottom + 23:.1f}" text-anchor="middle" class="{cls}">{lbl}</text>'
             )
 
-    # Active points for elapsed days only (Day 1 .. Today) — NO fake zeros in future days!
-    active_points = [(x_for_day(d), y_for_val(elapsed_values[d - 1])) for d in range(1, elapsed_days + 1)]
+    active_points = [(x_for_day(d), y_for_val(plotted_values[d - 1])) for d in range(1, plotted_days + 1)]
 
     curve_svg = []
     if len(active_points) == 1:
         x0, y0 = active_points[0]
-        bar_w = 18.0
         curve_svg.append(
-            f'  <rect x="{x0:.2f}" y="{y0:.2f}" width="{bar_w:.1f}" height="{max(0.0, plot_bottom - y0):.2f}" rx="4" fill="url(#areaGrad)" />'
+            f'  <rect x="{x0:.2f}" y="{y0:.2f}" width="18.0" height="{max(0.0, plot_bottom - y0):.2f}" rx="4" fill="url(#areaGrad)" />'
         )
     elif len(active_points) >= 2:
         line_path = monotone_cubic_path(active_points)
@@ -280,12 +292,13 @@ def render_svg(today: dt.date, daily_counts: dict[str, int]) -> str:
             f'  <path d="{line_path}" fill="none" stroke="#3B82F6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="fade-in" />'
         )
 
-    # Data points & value callouts
     points_svg = []
+    n_pts = len(plotted_values)
     for idx, (px, py) in enumerate(active_points):
-        val = elapsed_values[idx]
+        val = plotted_values[idx]
         day_num = idx + 1
-        is_today = day_num == elapsed_days
+        is_today = is_current_month and (day_num == plotted_days)
+
         if is_today:
             points_svg.append(
                 f'  <circle cx="{px:.2f}" cy="{py:.2f}" r="9" fill="#10B981" fill-opacity="0.22" />'
@@ -298,25 +311,32 @@ def render_svg(today: dt.date, daily_counts: dict[str, int]) -> str:
                 f'  <circle cx="{px:.2f}" cy="{py:.2f}" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />'
             )
 
-        # Show crisp integer badge above non-zero points when <= 16 days elapsed, or on Today & Peak day all month
+        # Label non-zero points when <= 12 days plotted, OR local maxima/crests on full months so peaks stand out cleanly
+        prev_v = plotted_values[idx - 1] if idx > 0 else -1
+        next_v = plotted_values[idx + 1] if idx < n_pts - 1 else -1
+        is_local_crest = val >= 3 and val >= prev_v and val > next_v
         is_peak = val > 0 and val == peak_val
-        if (val > 0 and elapsed_days <= 16) or is_today or is_peak:
-            label_y = max(plot_top - 8.0, py - 12.0)
+        if (val > 0 and n_pts <= 12) or is_today or is_peak or is_local_crest:
+            label_y = max(plot_top - 8.0, py - 11.5)
             points_svg.append(
                 f'  <text x="{px:.2f}" y="{label_y:.2f}" text-anchor="middle" class="val-label">{val}</text>'
             )
 
     contrib_word = "Contribution" if month_total == 1 else "Contributions"
-    summary_text = f"{month_total} {contrib_word} in {month_abbr}  •  Peak: {peak_val}/day  •  Through {month_abbr} {elapsed_days}"
+    if is_current_month:
+        summary_text = f"{month_total} {contrib_word} in {month_abbr}  •  Peak: {peak_val}/day  •  Through {month_abbr} {plotted_days}"
+    else:
+        day_word = "Active Day" if active_day_count == 1 else "Active Days"
+        summary_text = f"{month_total} {contrib_word} in {month_abbr}  •  Peak: {peak_val}/day  •  {active_day_count} {day_word}"
 
     y_grid_block = "\n".join(y_grid_svg)
     x_grid_block = "\n".join(x_grid_svg)
     curve_block = "\n".join(curve_svg)
     points_block = "\n".join(points_svg)
 
-    return f"""<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="titleId descId">
+    svg = f"""<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="titleId descId">
   <title id="titleId">{html.escape(month_full)} — Contribution Velocity</title>
-  <desc id="descId">Daily GitHub contributions for {html.escape(USERNAME)} across {html.escape(month_full)} ({month_abbr} 1 to {month_abbr} {days_in_month}), updated automatically.</desc>
+  <desc id="descId">Daily GitHub contributions for {html.escape(USERNAME)} across {html.escape(month_full)} ({month_abbr} 1 to {month_abbr} {days_in_month}).</desc>
   <defs>
     <linearGradient id="areaGrad" x1="0" y1="{plot_top}" x2="0" y2="{plot_bottom}" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.36" />
@@ -376,7 +396,7 @@ def render_svg(today: dt.date, daily_counts: dict[str, int]) -> str:
 {y_grid_block}
 {x_grid_block}
 
-  <!-- Active Month-to-Date Curve & Area -->
+  <!-- Curve & Points -->
 {curve_block}
 {points_block}
 
@@ -384,25 +404,107 @@ def render_svg(today: dt.date, daily_counts: dict[str, int]) -> str:
   <text x="{(plot_left + plot_right) / 2:.1f}" y="302" text-anchor="middle" class="axis-title">{html.escape(month_full)} Timeline ({month_abbr} 1 – {month_abbr} {days_in_month})</text>
 </svg>
 """
+    return svg, month_total
+
+
+def get_completed_archive_months(today: dt.date) -> list[tuple[int, int]]:
+    """Return completed (year, month) pairs newest-first, up to MAX_ARCHIVE_MONTHS back to EARLIEST_ARCHIVE_YM."""
+    months: list[tuple[int, int]] = []
+    y, m = today.year, today.month
+    for _ in range(MAX_ARCHIVE_MONTHS):
+        m -= 1
+        if m == 0:
+            m = 12
+            y -= 1
+        if (y, m) < EARLIEST_ARCHIVE_YM:
+            break
+        months.append((y, m))
+    return months
+
+
+def update_readme_archive_section(archived_entries: list[dict]) -> None:
+    """Update README.md between MONTHLY_ARCHIVE_START and MONTHLY_ARCHIVE_END markers."""
+    if not README_PATH.exists():
+        return
+    content = README_PATH.read_text(encoding="utf-8")
+    if ARCHIVE_START_MARKER not in content or ARCHIVE_END_MARKER not in content:
+        return
+
+    if not archived_entries:
+        replacement = f"{ARCHIVE_START_MARKER}\n{ARCHIVE_END_MARKER}"
+    else:
+        pills = " • ".join(f"{e['label']} ({e['total']})" for e in archived_entries)
+        cards = "\n".join(
+            f'  <p align="center">\n    <a href="https://github.com/{USERNAME}">\n      <img src="./{e["rel_path"]}" width="99.5%" alt="{e["label"]} Contribution Velocity" />\n    </a>\n  </p>'
+            for e in archived_entries
+        )
+        replacement = f"""{ARCHIVE_START_MARKER}
+<details>
+  <summary><b>📅 View Previous Monthly Velocity Graphs</b> — <sub>{pills}</sub></summary>
+  <br>
+{cards}
+</details>
+{ARCHIVE_END_MARKER}"""
+
+    pattern = re.compile(
+        re.escape(ARCHIVE_START_MARKER) + r".*?" + re.escape(ARCHIVE_END_MARKER),
+        flags=re.DOTALL,
+    )
+    updated = pattern.sub(replacement, content, count=1)
+    if updated != content:
+        README_PATH.write_text(updated, encoding="utf-8")
+        print(f"Updated monthly archive section in {README_PATH}")
 
 
 def main() -> None:
     tz = ZoneInfo(TIMEZONE_NAME)
     today = dt.datetime.now(tz).date()
-    days_in_month = calendar.monthrange(today.year, today.month)[1]
-    first_day = dt.date(today.year, today.month, 1)
-    last_day = dt.date(today.year, today.month, days_in_month)
 
-    counts = fetch_month_contributions(USERNAME, first_day, last_day)
-    svg = render_svg(today, counts)
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(svg, encoding="utf-8")
+    archive_months = get_completed_archive_months(today)
+    earliest_ym = archive_months[-1] if archive_months else (today.year, today.month)
+    range_start = dt.date(earliest_ym[0], earliest_ym[1], 1)
+    current_last_day = dt.date(today.year, today.month, calendar.monthrange(today.year, today.month)[1])
 
-    elapsed_vals = [counts.get(dt.date(today.year, today.month, d).isoformat(), 0) for d in range(1, today.day + 1)]
-    print(
-        f"Wrote {OUTPUT_PATH} for {today.strftime('%B %Y')} (through {today.isoformat()} in {TIMEZONE_NAME}): "
-        f"month_total={sum(elapsed_vals)}, daily={elapsed_vals}"
+    counts = fetch_contributions_range(USERNAME, range_start, current_last_day)
+
+    # 1. Render current month SVG
+    current_svg, current_total = render_month_svg(
+        today.year,
+        today.month,
+        counts,
+        is_current_month=True,
+        elapsed_days=today.day,
     )
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(current_svg, encoding="utf-8")
+    print(f"Wrote current month {OUTPUT_PATH} ({today.strftime('%B %Y')}: {current_total} contributions)")
+
+    # 2. Render completed archive month SVGs (newest-first)
+    HISTORY_DIR.mkdir(parents=True, exist_ok=True)
+    archived_entries: list[dict] = []
+    for y, m in archive_months:
+        hist_svg, hist_total = render_month_svg(
+            y,
+            m,
+            counts,
+            is_current_month=False,
+            elapsed_days=calendar.monthrange(y, m)[1],
+        )
+        filename = f"{y:04d}-{m:02d}.svg"
+        hist_path = HISTORY_DIR / filename
+        hist_path.write_text(hist_svg, encoding="utf-8")
+        label = dt.date(y, m, 1).strftime("%B %Y")
+        archived_entries.append(
+            {
+                "label": label,
+                "total": hist_total,
+                "rel_path": f"assets/history/{filename}",
+            }
+        )
+        print(f"Wrote archive month {hist_path} ({label}: {hist_total} contributions)")
+
+    # 3. Sync collapsible archive drawer in README.md
+    update_readme_archive_section(archived_entries)
 
 
 if __name__ == "__main__":
