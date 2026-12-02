@@ -144,9 +144,9 @@ A curated selection of verified technical coursework and system design certifica
   </a>
 </p>
 <p align="center">
-  <!-- 31-Day Contribution Velocity Graph -->
+  <!-- Current-Month Contribution Velocity Graph -->
   <a href="https://github.com/Ru-Rus">
-    <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Ru-Rus&bg_color=0D1117&border_color=30363D&color=94A3B8&title_color=60A5FA&line=3B82F6&point=10B981&area=true&area_color=1D4ED8&radius=10&height=300&custom_title=31-Day%20Contribution%20Velocity" width="99.5%" alt="31-Day Contribution Velocity Graph" />
+    <img src="./assets/contribution-velocity.svg" width="99.5%" alt="Current-Month Contribution Velocity Graph" />
   </a>
 </p>
 
