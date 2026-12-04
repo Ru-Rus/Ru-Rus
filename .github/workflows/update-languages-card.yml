@@ -2,8 +2,8 @@ name: Sync Profile Metrics & Current-Month Velocity
 
 on:
   schedule:
-    # Sync every 15 minutes so language totals and contribution velocity stay fresh automatically
-    - cron: "*/15 * * * *"
+    # Sync every 6 hours so language totals and contribution velocity stay fresh without noisy commits
+    - cron: "0 */6 * * *"
   workflow_dispatch:
   push:
     branches:
