@@ -50,7 +50,7 @@
   <rect x="0.5" y="0.5" rx="14" ry="14" width="1199" height="319" fill="#0D1117" stroke="#30363D" stroke-width="1.4" />
 
   <text x="82.0" y="38" class="card-title">December 2026 — Contribution Velocity</text>
-  <text x="1152.0" y="38" text-anchor="end" class="card-meta">69 Contributions  •  Peak: 27/day  •  Through Dec 5</text>
+  <text x="1152.0" y="38" text-anchor="end" class="card-meta">69 Contributions  •  Peak: 27/day  •  Through Dec 6</text>
 
   <text transform="translate(28, 164.0) rotate(-90)" text-anchor="middle" class="axis-title">Contributions</text>
 
@@ -72,11 +72,11 @@
   <text x="153.33" y="273.0" text-anchor="middle" class="axis-label-past">3</text>
   <line x1="189.00" y1="78.0" x2="189.00" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
   <text x="189.00" y="273.0" text-anchor="middle" class="axis-label-past">4</text>
-  <line x1="224.67" y1="72.0" x2="224.67" y2="250.0" stroke="#38BDF8" stroke-width="1.25" stroke-dasharray="4 4" stroke-opacity="0.55" />
-  <rect x="200.67" y="259.0" width="48" height="20" rx="6" fill="#0F2942" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.7" />
-  <text x="224.67" y="273.0" text-anchor="middle" class="today-tick">Dec 5</text>
-  <line x1="260.33" y1="78.0" x2="260.33" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.28" />
-  <text x="260.33" y="273.0" text-anchor="middle" class="axis-label-future">6</text>
+  <line x1="224.67" y1="78.0" x2="224.67" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+  <text x="224.67" y="273.0" text-anchor="middle" class="axis-label-past">5</text>
+  <line x1="260.33" y1="72.0" x2="260.33" y2="250.0" stroke="#38BDF8" stroke-width="1.25" stroke-dasharray="4 4" stroke-opacity="0.55" />
+  <rect x="236.33" y="259.0" width="48" height="20" rx="6" fill="#0F2942" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.7" />
+  <text x="260.33" y="273.0" text-anchor="middle" class="today-tick">Dec 6</text>
   <line x1="296.00" y1="78.0" x2="296.00" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.28" />
   <text x="296.00" y="273.0" text-anchor="middle" class="axis-label-future">7</text>
   <line x1="331.67" y1="78.0" x2="331.67" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.28" />
@@ -128,8 +128,8 @@
   <line x1="1152.00" y1="78.0" x2="1152.00" y2="250.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.28" />
   <text x="1152.00" y="273.0" text-anchor="middle" class="axis-label-future">Dec 31</text>
 
-  <path d="M 82.00 228.50 C 93.89 218.47, 105.78 212.08, 117.67 198.40 C 129.56 184.72, 141.44 133.90, 153.33 133.90 C 165.22 133.90, 177.11 232.80, 189.00 232.80 C 200.89 232.80, 212.78 184.07, 224.67 159.70 L 224.67 250.00 L 82.00 250.00 Z" fill="url(#areaGrad)" class="fade-in" />
-  <path d="M 82.00 228.50 C 93.89 218.47, 105.78 212.08, 117.67 198.40 C 129.56 184.72, 141.44 133.90, 153.33 133.90 C 165.22 133.90, 177.11 232.80, 189.00 232.80 C 200.89 232.80, 212.78 184.07, 224.67 159.70" fill="none" stroke="#3B82F6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="fade-in" />
+  <path d="M 82.00 228.50 C 93.89 218.47, 105.78 212.08, 117.67 198.40 C 129.56 184.72, 141.44 133.90, 153.33 133.90 C 165.22 133.90, 177.11 232.80, 189.00 232.80 C 200.89 232.80, 212.78 159.70, 224.67 159.70 C 236.56 159.70, 248.44 219.90, 260.33 250.00 L 260.33 250.00 L 82.00 250.00 Z" fill="url(#areaGrad)" class="fade-in" />
+  <path d="M 82.00 228.50 C 93.89 218.47, 105.78 212.08, 117.67 198.40 C 129.56 184.72, 141.44 133.90, 153.33 133.90 C 165.22 133.90, 177.11 232.80, 189.00 232.80 C 200.89 232.80, 212.78 159.70, 224.67 159.70 C 236.56 159.70, 248.44 219.90, 260.33 250.00" fill="none" stroke="#3B82F6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="fade-in" />
   <circle cx="82.00" cy="228.50" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
   <text x="82.00" y="217.00" text-anchor="middle" class="val-label">5</text>
   <circle cx="117.67" cy="198.40" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
@@ -138,9 +138,11 @@
   <text x="153.33" y="122.40" text-anchor="middle" class="val-label">27</text>
   <circle cx="189.00" cy="232.80" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
   <text x="189.00" y="221.30" text-anchor="middle" class="val-label">4</text>
-  <circle cx="224.67" cy="159.70" r="9" fill="#10B981" fill-opacity="0.22" />
-  <circle cx="224.67" cy="159.70" r="5.5" fill="#10B981" stroke="#0D1117" stroke-width="2" />
+  <circle cx="224.67" cy="159.70" r="4.5" fill="#10B981" stroke="#0D1117" stroke-width="1.75" />
   <text x="224.67" y="148.20" text-anchor="middle" class="val-label">21</text>
+  <circle cx="260.33" cy="250.00" r="9" fill="#10B981" fill-opacity="0.22" />
+  <circle cx="260.33" cy="250.00" r="5.5" fill="#10B981" stroke="#0D1117" stroke-width="2" />
+  <text x="260.33" y="238.50" text-anchor="middle" class="val-label">0</text>
 
   <text x="617.0" y="302" text-anchor="middle" class="axis-title">December 2026 Timeline (Dec 1 – Dec 31)</text>
 </svg>
