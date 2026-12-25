@@ -96,8 +96,8 @@ Explore detailed architecture breakdowns and live systems on [portfolio-2026-pi-
 | **BahaGuard AI** | Full-Stack & Disaster Tech | AI-powered Philippine flood reporting & RSS alert platform built with ASP.NET Core, Google Gemini analysis, SQL Server, Angular, and Docker Compose. | [Repo](https://github.com/Ru-Rus/BahaGuard-AI) |
 | **AI SQL Query Explainer** | Full-Stack & AI | Structured 4-part SQL query explainer and optimizer powered by Google Gemini, with persistent rate limiting and AST validation. | [Case Study](https://portfolio-2026-pi-green.vercel.app/projects/sql-query-explainer) • [Frontend](https://github.com/Ru-Rus/sql-query-explainer-frontend) • [Backend](https://github.com/Ru-Rus/sql-query-explainer-backend) |
 | **PesoPilot AI** | Full-Stack & Fintech | Secure personal finance engine with integer centavo arithmetic, Keycloak OIDC/PKCE auth, and atomic CSV bank statement ingestion. | [Case Study](https://portfolio-2026-pi-green.vercel.app/projects/pesopilot-ai) • [Repo](https://github.com/Ru-Rus/PesoPilotAI) |
-| **GitHub Autopsy** | Full-Stack & Tooling | Transparent repository forensics tool featuring bounded GitHub sampling, AST module dependency mapping, and immutable PostgreSQL reports. | [Case Study](https://portfolio-2026-pi-green.vercel.app/projects/github-autopsy) • [Repo](https://github.com/Ru-Rus/github-autopsy) |
-| **Portfolio 2026 & Playground** | Full-Stack & Web | Modern portfolio with interactive System Design Playground, project case studies, and certification records. | [Live Demo](https://portfolio-2026-pi-green.vercel.app) • [Repo](https://github.com/Ru-Rus/portfolio_2026) |
+| **GitHub Autopsy** | Full-Stack & Tooling | Transparent repository forensics tool featuring bounded GitHub sampling, AST module dependency mapping, and immutable PostgreSQL reports. | [Live](https://autopsy.emdev.cc/) • [Repo](https://github.com/Ru-Rus/github-autopsy) |
+| **Portfolio 2026 & Playground** | Full-Stack & Web | Modern portfolio with interactive System Design Playground, project case studies, and certification records. | [Live](https://emdev.cc/) • [Repo](https://github.com/Ru-Rus/portfolio_2026) |
 
 <br>
 
